@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile *)",
+      "Bash(xargs javac -d target/classes -cp target/classes)",
+      "Bash(xargs javac -d target/classes)",
+      "Bash(java -cp target/classes org.tayatu.Main)"
+    ]
+  }
+}

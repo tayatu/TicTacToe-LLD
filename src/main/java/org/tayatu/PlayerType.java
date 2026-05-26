@@ -1,6 +1,6 @@
 package org.tayatu;
 
 public enum PlayerType {
-   X,
+    X,
     O
-};
+}

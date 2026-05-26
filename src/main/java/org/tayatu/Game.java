@@ -1,48 +1,74 @@
 package org.tayatu;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Game {
     private final Board board;
     private final List<Player> players;
-    private final  List<Move>moves;
+    private final List<Move> moves;
     private final WinningStrategy winningStrategy;
+    private int currentPlayerIndex;
+    private boolean isGameOver;
 
-    public  Game(Board board, List<Player>players, WinningStrategy winningStrategy) {
+    public Game(Board board, List<Player> players, WinningStrategy winningStrategy) {
         validatePlayers(players);
-        this.moves = new ArrayList<>();
+        this.board = board;
         this.players = players;
         this.winningStrategy = winningStrategy;
-
-        this.board = board;
+        this.moves = new ArrayList<>();
+        this.currentPlayerIndex = 0;
+        this.isGameOver = false;
     }
 
-    public Game(int BoardSize, List<Player> players, WinningStrategy winningStrategy) {
-        this(new Board(BoardSize), players, winningStrategy );
+    public Game(int boardSize, List<Player> players, WinningStrategy winningStrategy) {
+        this(new Board(boardSize), players, winningStrategy);
+    }
+
+    public GameResult play(Coordinate coordinate) {
+        if (isGameOver) {
+            throw new IllegalStateException("Game is already over");
+        }
+        Player currentPlayer = players.get(currentPlayerIndex);
+        board.setCoordinate(coordinate, currentPlayer.getPlayerType());
+        moves.add(new Move(currentPlayer.getPlayerType(), coordinate));
+
+        GameResult result = winningStrategy.checkWin(board, currentPlayer);
+
+        if (result.getStatus() != GameResult.Status.IN_PROGRESS) {
+            isGameOver = true;
+        } else {
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+        }
+        return result;
+    }
+
+    public Player getCurrentPlayer() {
+        return players.get(currentPlayerIndex);
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public List<Move> getMoves() {
+        return List.copyOf(moves);
+    }
+
+    public boolean isGameOver() {
+        return isGameOver;
     }
 
     private void validatePlayers(List<Player> players) {
-        if(players == null){
-            throw new  IllegalArgumentException("players cannot be null");
+        if (players == null || players.size() < 2) {
+            throw new IllegalArgumentException("At least 2 players are required");
         }
-        if(players.size() != 2 ){
-            throw  new IllegalArgumentException("There should be exactly 2 players");
+        long distinctTypes = players.stream()
+                .map(Player::getPlayerType)
+                .distinct()
+                .count();
+        if (distinctTypes != players.size()) {
+            throw new IllegalArgumentException("Each player must have a unique PlayerType");
         }
-        if(players.getFirst().getPlayerType() == players.getLast().getPlayerType()){
-            throw  new IllegalArgumentException("Both Values cant choose the same value. -> " + players.getFirst().getPlayerType());
-        }
-    }
-
-
-    public GameResult play(Player player, Coordinate coordinate) throws IllegalArgumentException {
-        if(moves.getLast()!= null && moves.getLast().playerType() == player.getPlayerType()){
-            throw new IllegalArgumentException("Invalid Move. Same Player");
-        }
-        moves.add(new Move(player.getPlayerType(), coordinate));
-        board.setCoordinate(coordinate, player.getPlayerType());
-        return winningStrategy.checkWin(board , player, moves.size());
     }
 }
