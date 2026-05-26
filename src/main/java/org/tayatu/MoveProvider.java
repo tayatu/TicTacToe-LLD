@@ -1,5 +1,5 @@
 package org.tayatu;
 
 public interface MoveProvider {
-    Coordinate getNextMove(Board board, PlayerType playerType);
+    Coordinate getNextMove(BoardView board, PlayerType playerType);
 }

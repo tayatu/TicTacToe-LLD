@@ -23,7 +23,7 @@ public class Player {
         return moveProvider != null;
     }
 
-    public Coordinate makeMove(Board board) {
+    public Coordinate makeMove(BoardView board) {
         if (!isBot()) {
             throw new IllegalStateException(name + " is a human player — provide coordinates manually");
         }

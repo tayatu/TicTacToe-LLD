@@ -43,8 +43,7 @@ public class Main {
                 continue;
             }
 
-            game.getBoard().printBoard();
-
+            game.printBoard();
         } while (result.getStatus() == GameResult.Status.IN_PROGRESS);
 
         if (result.getStatus() == GameResult.Status.WIN) {

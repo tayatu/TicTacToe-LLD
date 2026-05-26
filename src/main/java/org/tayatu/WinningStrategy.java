@@ -1,5 +1,5 @@
 package org.tayatu;
 
 public interface WinningStrategy {
-    GameResult checkWin(Board board, Player player);
+    GameResult checkWin(BoardView board, Player player);
 }

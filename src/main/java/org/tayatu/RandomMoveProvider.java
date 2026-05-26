@@ -8,7 +8,7 @@ public class RandomMoveProvider implements MoveProvider {
     private final Random random = new Random();
 
     @Override
-    public Coordinate getNextMove(Board board, PlayerType playerType) {
+    public Coordinate getNextMove(BoardView board, PlayerType playerType) {
         int size = board.getBoardSize();
         List<Coordinate> available = new ArrayList<>();
         for (int i = 0; i < size; i++) {

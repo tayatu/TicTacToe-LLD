@@ -47,8 +47,12 @@ public class Game {
         return players.get(currentPlayerIndex);
     }
 
-    public Board getBoard() {
+    public BoardView getBoard() {
         return board;
+    }
+
+    public void printBoard() {
+        board.printBoard();
     }
 
     public List<Move> getMoves() {

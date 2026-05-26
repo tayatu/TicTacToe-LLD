@@ -2,7 +2,7 @@ package org.tayatu;
 
 import java.util.Arrays;
 
-public class Board {
+public class Board implements BoardView {
     private final int boardSize;
     private final PlayerType[][] gameBoard;
 
